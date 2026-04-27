@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: my-mvc-client
+            client-secret: 8mwRIHa6P7eZzcfN7yoLTGpeCG4zwcnd
+            scope: openid,profile,email,roles
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:7080/realms/MyAppRealm
